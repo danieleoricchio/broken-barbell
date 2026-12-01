@@ -227,9 +227,22 @@ $(function () {
         data[item.name] = [].concat(data[item.name], item.value);
       }
     });
+    delete data.website; // campo trappola anti-spam, controllato prima dell'invio
     data.form = $form.data("form");
     data.page = location.pathname;
+    data._subject = SUBJECTS[data.form] || SUBJECTS.contatti; // oggetto dell'email (Formspree)
     return data;
+  }
+
+  var SUBJECTS = {
+    professionisti: "Richiesta spazi da un professionista",
+    contatti: "Nuovo messaggio dal sito"
+  };
+
+  function showSuccess($form) {
+    var $ok = message("ok", $form.data("success") || "Messaggio inviato.", "Ti rispondiamo appena possibile all'indirizzo che ci hai lasciato.");
+    $form.replaceWith($ok);
+    $ok.trigger("focus");
   }
 
   function message(type, title, detail) {
@@ -246,18 +259,23 @@ $(function () {
 
     if (!validate($form)) { return; }
 
+    // Se il campo trappola è compilato è un bot: fingiamo l'invio senza spedire nulla
+    if (String($form.find('[name="website"]').val() || "").trim()) {
+      showSuccess($form);
+      return;
+    }
+
     $button.prop("disabled", true).text("Invio in corso…");
 
     $.ajax({
       url: SITE.formEndpoint,
       method: "POST",
       contentType: "application/json",
+      dataType: "json", // chiede la risposta in JSON (necessario per Formspree)
       data: JSON.stringify(collect($form)),
       timeout: 15000
     }).done(function () {
-      var $ok = message("ok", $form.data("success") || "Messaggio inviato.", "Ti rispondiamo appena possibile all'indirizzo che ci hai lasciato.");
-      $form.replaceWith($ok);
-      $ok.trigger("focus");
+      showSuccess($form);
     }).fail(function () {
       var $err = message(
         "error",

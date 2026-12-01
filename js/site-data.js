@@ -43,8 +43,11 @@ window.SITE = {
   // Testo cercato su Google Maps (mappa e link "Indicazioni")
   mapQuery: "Broken Barbell, Via Brianza 3, 22046 Merone CO",
 
-  // Indirizzo a cui i form inviano i dati (vedi api/contact.js e README)
-  formEndpoint: "/api/contact",
+  // Indirizzo a cui i form inviano i dati.
+  // GitHub Pages: crea un form su https://formspree.io e incolla qui il suo
+  // indirizzo (es. "https://formspree.io/f/abcdwxyz"). Vedi README.
+  // Cloudflare Pages o Vercel: usa "/api/contact" (funzione già nel progetto).
+  formEndpoint: "https://formspree.io/f/TUO_CODICE",
 
   url: "https://www.brokenbarbell.com"
 };
