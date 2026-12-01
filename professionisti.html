@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Spazi per personal trainer e professionisti | Broken Barbell, Merone (CO)</title>
+  <meta name="description" content="Personal trainer e professionisti possono usare gli spazi e l'attrezzatura di Broken Barbell a Merone per le proprie lezioni. Richiedi il servizio dal modulo.">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/big-shoulders-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenuto">Vai al contenuto</a>
+
+  <!-- ===== HEADER (uguale in tutte le pagine) ===== -->
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html" aria-label="Broken Barbell, torna alla home">
+        <!-- LOGO: sostituisci img/logo-placeholder.svg con il logo definitivo -->
+        <img src="img/logo-placeholder.svg" alt="" width="44" height="44">
+        <span class="brand__name">Broken Barbell</span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="nav-toggle__bars" aria-hidden="true"></span> Menu
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="Menu principale">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="chi-siamo.html">Chi siamo</a></li>
+          <li><a href="servizi.html">Servizi</a></li>
+          <li><a href="professionisti.html">Per i professionisti</a></li>
+          <li><a class="btn" href="contatti.html">Contatti</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenuto">
+    <section class="page-head">
+      <div class="wrap">
+        <h1>Allena i tuoi clienti da noi</h1>
+        <p class="lead">Sei un personal trainer o un professionista del movimento e ti serve uno spazio attrezzato? Broken Barbell mette a disposizione sala e attrezzatura per le tue lezioni.</p>
+        <div class="btn-row">
+          <a class="btn" href="#richiesta">Richiedi il servizio</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--paper">
+      <div class="wrap grid grid--2">
+        <div>
+          <h2>Come funziona</h2>
+          <p><span class="todo">Descrizione del servizio</span></p>
+        </div>
+        <div>
+          <h2>Cosa mettiamo a disposizione</h2>
+          <p><span class="todo">Descrizione</span></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Dalla richiesta alla prima lezione</h2>
+        </div>
+        <ol class="steps">
+          <li>
+            <h3>Invia la richiesta</h3>
+            <p><span class="todo">Descrizione</span></p>
+          </li>
+          <li>
+            <h3>Ti richiamiamo</h3>
+            <p><span class="todo">Descrizione</span></p>
+          </li>
+          <li>
+            <h3>Definiamo l'accordo</h3>
+            <p><span class="todo">Descrizione</span></p>
+          </li>
+          <li>
+            <h3>Inizi a lavorare</h3>
+            <p><span class="todo">Descrizione</span></p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section section--paper" id="richiesta">
+      <div class="wrap grid grid--split">
+        <div>
+          <h2>Richiedi il servizio</h2>
+          <p class="lead">Raccontaci chi sei e di cosa hai bisogno. La richiesta non è vincolante.</p>
+          <p>Preferisci parlarne a voce? Chiama il <a data-site="phone" href="tel:+393792203488">379 220 3488</a> o scrivi a <a data-site="email" href="mailto:info@brokenbarbell.com">info@brokenbarbell.com</a>.</p>
+        </div>
+
+        <div class="form-card">
+          <form class="form" data-form="professionisti" data-success="Richiesta inviata." method="post" action="/api/contact">
+            <div class="field">
+              <label for="pro-nome">Nome</label>
+              <input type="text" id="pro-nome" name="nome" autocomplete="given-name" required>
+            </div>
+            <div class="field">
+              <label for="pro-cognome">Cognome</label>
+              <input type="text" id="pro-cognome" name="cognome" autocomplete="family-name" required>
+            </div>
+            <div class="field">
+              <label for="pro-email">Email</label>
+              <input type="email" id="pro-email" name="email" autocomplete="email" required>
+            </div>
+            <div class="field">
+              <label for="pro-telefono">Telefono</label>
+              <input type="tel" id="pro-telefono" name="telefono" autocomplete="tel" required>
+            </div>
+            <div class="field field--full">
+              <label for="pro-qualifica">Qualifica o specializzazione
+                <span class="hint">Per esempio: personal trainer, preparatore atletico, coach di powerlifting</span>
+              </label>
+              <input type="text" id="pro-qualifica" name="qualifica" required>
+            </div>
+            <fieldset class="field field--full">
+              <legend>Spazi che ti interessano</legend>
+              <div class="choices">
+                <label class="choice"><input type="checkbox" name="spazi" value="Sala pesi"> Sala pesi</label>
+                <label class="choice"><input type="checkbox" name="spazi" value="Area cross training"> Area cross training</label>
+                <label class="choice"><input type="checkbox" name="spazi" value="Zona powerlifting"> Zona powerlifting</label>
+              </div>
+            </fieldset>
+            <div class="field">
+              <label for="pro-ore">Ore a settimana</label>
+              <select id="pro-ore" name="ore">
+                <option value="Da definire">Da definire</option>
+                <option>Fino a 5 ore</option>
+                <option>Da 6 a 10 ore</option>
+                <option>Più di 10 ore</option>
+              </select>
+            </div>
+            <fieldset class="field">
+              <legend>Fasce orarie preferite</legend>
+              <div class="choices">
+                <label class="choice"><input type="checkbox" name="fasce" value="Mattina"> Mattina</label>
+                <label class="choice"><input type="checkbox" name="fasce" value="Pomeriggio"> Pomeriggio</label>
+                <label class="choice"><input type="checkbox" name="fasce" value="Sera"> Sera</label>
+                <label class="choice"><input type="checkbox" name="fasce" value="Sabato"> Sabato</label>
+              </div>
+            </fieldset>
+            <div class="field field--full">
+              <label for="pro-messaggio">Messaggio
+                <span class="hint">Facoltativo: tipo di clienti, numero di persone per lezione, da quando vorresti iniziare</span>
+              </label>
+              <textarea id="pro-messaggio" name="messaggio"></textarea>
+            </div>
+            <div class="field field--full">
+              <label class="choice" for="pro-consenso">
+                <input type="checkbox" id="pro-consenso" name="consenso" value="si" required>
+                <span>Ho letto l'<a href="privacy.html">informativa privacy</a> e acconsento a essere ricontattato.</span>
+              </label>
+            </div>
+            <div class="hp" aria-hidden="true">
+              <label for="pro-website">Lascia vuoto questo campo</label>
+              <input type="text" id="pro-website" name="website" tabindex="-1" autocomplete="off">
+            </div>
+            <div class="field field--full">
+              <button class="btn" type="submit">Invia la richiesta</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap grid grid--split">
+        <h2>Domande frequenti</h2>
+        <div class="faq">
+          <details>
+            <summary>Quanto costa?</summary>
+            <p><span class="todo">Risposta</span></p>
+          </details>
+          <details>
+            <summary>I miei clienti devono essere iscritti alla palestra?</summary>
+            <p><span class="todo">Risposta</span></p>
+          </details>
+          <details>
+            <summary>Serve una mia assicurazione professionale?</summary>
+            <p><span class="todo">Risposta</span></p>
+          </details>
+          <details>
+            <summary>Posso usare gli spazi in qualsiasi orario?</summary>
+            <p><span class="todo">Risposta</span></p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== FOOTER (uguale in tutte le pagine) ===== -->
+  <footer class="site-footer">
+    <div class="wrap site-footer__main">
+      <div>
+        <a class="brand" href="index.html" aria-label="Broken Barbell, torna alla home">
+          <img src="img/logo-placeholder.svg" alt="" width="44" height="44">
+          <span class="brand__name">Broken Barbell</span>
+        </a>
+        <p>Cross training, powerlifting e sala pesi a Merone.</p>
+        <ul class="social" data-social aria-label="Social"></ul>
+      </div>
+
+      <div>
+        <h2>Orari</h2>
+        <table class="hours" data-hours>
+          <tbody><tr><td><a href="contatti.html#orari">Vedi gli orari</a></td></tr></tbody>
+        </table>
+      </div>
+
+      <div>
+        <h2>Contatti</h2>
+        <address>
+          <ul>
+            <li><a data-site="address-link" href="contatti.html#dove-siamo"><span data-site="address">Via Brianza 3, 22046 Merone (CO)</span></a></li>
+            <li><a data-site="phone" href="tel:+393792203488">379 220 3488</a></li>
+            <li><a data-site="email" href="mailto:info@brokenbarbell.com">info@brokenbarbell.com</a></li>
+          </ul>
+        </address>
+      </div>
+
+      <div>
+        <h2>Pagine</h2>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="chi-siamo.html">Chi siamo</a></li>
+            <li><a href="servizi.html">Servizi</a></li>
+            <li><a href="professionisti.html">Per i professionisti</a></li>
+            <li><a href="contatti.html">Contatti</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="wrap site-footer__legal">
+      <p>© <span data-site="year">2026</span> <span data-site="legal">Broken Barbell s.s.d. a r.l.</span> <span class="todo" data-site="vat">P. IVA da inserire</span></p>
+      <p><a href="privacy.html">Informativa privacy</a></p>
+    </div>
+  </footer>
+
+  <script src="js/vendor/jquery.min.js"></script>
+  <script src="js/site-data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

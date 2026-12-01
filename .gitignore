@@ -1,0 +1,28 @@
+# Sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor e IDE
+.vscode/
+.idea/
+*.swp
+*~
+
+# Dipendenze e log (se in futuro si usa npm)
+node_modules/
+npm-debug.log*
+*.log
+
+# Variabili d'ambiente e segreti (chiave Resend ecc.)
+.env
+.env.*
+!.env.example
+
+# File locali delle piattaforme di hosting
+.vercel/
+.wrangler/
+.dev.vars
+
+# Archivi del sito
+*.zip

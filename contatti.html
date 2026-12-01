@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contatti e orari | Broken Barbell, Merone (CO)</title>
+  <meta name="description" content="Broken Barbell è in Via Brianza 3 a Merone (CO). Orari di apertura, telefono, email, mappa e modulo di contatto.">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/big-shoulders-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenuto">Vai al contenuto</a>
+
+  <!-- ===== HEADER (uguale in tutte le pagine) ===== -->
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html" aria-label="Broken Barbell, torna alla home">
+        <!-- LOGO: sostituisci img/logo-placeholder.svg con il logo definitivo -->
+        <img src="img/logo-placeholder.svg" alt="" width="44" height="44">
+        <span class="brand__name">Broken Barbell</span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="nav-toggle__bars" aria-hidden="true"></span> Menu
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="Menu principale">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="chi-siamo.html">Chi siamo</a></li>
+          <li><a href="servizi.html">Servizi</a></li>
+          <li><a href="professionisti.html">Per i professionisti</a></li>
+          <li><a class="btn" href="contatti.html">Contatti</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenuto">
+    <section class="page-head">
+      <div class="wrap">
+        <h1>Contatti</h1>
+        <p class="lead">Indirizzo, orari e tutti i modi per scriverci o passare a trovarci.</p>
+      </div>
+    </section>
+
+    <section class="section section--paper">
+      <div class="wrap grid grid--split">
+        <div class="stack">
+          <h2>Dove e quando</h2>
+          <ul class="contact-list">
+            <li><span>Indirizzo</span><a data-site="address-link" href="#dove-siamo"><span data-site="address">Via Brianza 3, 22046 Merone (CO)</span></a></li>
+            <li><span>Telefono</span><a data-site="phone" href="tel:+393792203488">379 220 3488</a></li>
+            <li><span>Email</span><a data-site="email" href="mailto:info@brokenbarbell.com">info@brokenbarbell.com</a></li>
+          </ul>
+          <ul class="social" data-social aria-label="Social"></ul>
+          <h3 id="orari">Orari</h3>
+          <p class="status" data-open-status></p>
+          <!-- Gli orari arrivano da js/site-data.js -->
+          <table class="hours" data-hours>
+            <tbody><tr><td>Gli orari si caricano con JavaScript attivo.</td></tr></tbody>
+          </table>
+        </div>
+        <div class="map" id="dove-siamo">
+            <div class="map__cover">
+              <svg class="map__pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+              <p><strong data-site="address">Via Brianza 3, 22046 Merone (CO)</strong></p>
+              <button class="btn" type="button" data-map-load>Mostra la mappa</button>
+              <a data-site="address-link" href="https://www.google.com/maps/search/?api=1&amp;query=Broken+Barbell+Via+Brianza+3+Merone" target="_blank" rel="noopener">Apri le indicazioni in Google Maps</a>
+              <p class="map__note">La mappa è di Google Maps: caricandola accetti i suoi cookie.</p>
+            </div>
+          </div>
+      </div>
+    </section>
+
+    <section class="section" id="scrivici">
+      <div class="wrap grid grid--split">
+        <div>
+          <h2>Scrivici</h2>
+          <p class="lead">Per informazioni su corsi, abbonamenti o per fissare una visita.</p>
+          <p>Sei un personal trainer e cerchi uno spazio dove lavorare? Usa il <a href="professionisti.html#richiesta">modulo per i professionisti</a>.</p>
+        </div>
+
+        <div class="form-card">
+          <form class="form" data-form="contatti" data-success="Messaggio inviato." method="post" action="/api/contact">
+            <div class="field">
+              <label for="c-nome">Nome e cognome</label>
+              <input type="text" id="c-nome" name="nome" autocomplete="name" required>
+            </div>
+            <div class="field">
+              <label for="c-email">Email</label>
+              <input type="email" id="c-email" name="email" autocomplete="email" required>
+            </div>
+            <div class="field">
+              <label for="c-telefono">Telefono <span class="hint">Facoltativo</span></label>
+              <input type="tel" id="c-telefono" name="telefono" autocomplete="tel">
+            </div>
+            <div class="field">
+              <label for="c-argomento">Ti interessa <span class="hint">Scegli l'argomento</span></label>
+              <select id="c-argomento" name="argomento">
+                <option>Informazioni generali</option>
+                <option>Cross training</option>
+                <option>Powerlifting</option>
+                <option>Sala pesi</option>
+                <option>Personal training</option>
+              </select>
+            </div>
+            <div class="field field--full">
+              <label for="c-messaggio">Messaggio</label>
+              <textarea id="c-messaggio" name="messaggio" required></textarea>
+            </div>
+            <div class="field field--full">
+              <label class="choice" for="c-consenso">
+                <input type="checkbox" id="c-consenso" name="consenso" value="si" required>
+                <span>Ho letto l'<a href="privacy.html">informativa privacy</a> e acconsento a essere ricontattato.</span>
+              </label>
+            </div>
+            <div class="hp" aria-hidden="true">
+              <label for="c-website">Lascia vuoto questo campo</label>
+              <input type="text" id="c-website" name="website" tabindex="-1" autocomplete="off">
+            </div>
+            <div class="field field--full">
+              <button class="btn" type="submit">Invia il messaggio</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== FOOTER (uguale in tutte le pagine) ===== -->
+  <footer class="site-footer">
+    <div class="wrap site-footer__main">
+      <div>
+        <a class="brand" href="index.html" aria-label="Broken Barbell, torna alla home">
+          <img src="img/logo-placeholder.svg" alt="" width="44" height="44">
+          <span class="brand__name">Broken Barbell</span>
+        </a>
+        <p>Cross training, powerlifting e sala pesi a Merone.</p>
+        <ul class="social" data-social aria-label="Social"></ul>
+      </div>
+
+      <div>
+        <h2>Orari</h2>
+        <table class="hours" data-hours>
+          <tbody><tr><td><a href="contatti.html#orari">Vedi gli orari</a></td></tr></tbody>
+        </table>
+      </div>
+
+      <div>
+        <h2>Contatti</h2>
+        <address>
+          <ul>
+            <li><a data-site="address-link" href="contatti.html#dove-siamo"><span data-site="address">Via Brianza 3, 22046 Merone (CO)</span></a></li>
+            <li><a data-site="phone" href="tel:+393792203488">379 220 3488</a></li>
+            <li><a data-site="email" href="mailto:info@brokenbarbell.com">info@brokenbarbell.com</a></li>
+          </ul>
+        </address>
+      </div>
+
+      <div>
+        <h2>Pagine</h2>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="chi-siamo.html">Chi siamo</a></li>
+            <li><a href="servizi.html">Servizi</a></li>
+            <li><a href="professionisti.html">Per i professionisti</a></li>
+            <li><a href="contatti.html">Contatti</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="wrap site-footer__legal">
+      <p>© <span data-site="year">2026</span> <span data-site="legal">Broken Barbell s.s.d. a r.l.</span> <span class="todo" data-site="vat">P. IVA da inserire</span></p>
+      <p><a href="privacy.html">Informativa privacy</a></p>
+    </div>
+  </footer>
+
+  <script src="js/vendor/jquery.min.js"></script>
+  <script src="js/site-data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 88 88" role="img" aria-label="Segnaposto logo">
+  <!-- SEGNAPOSTO: sostituisci questo file con il logo vero (stesso nome) oppure cambia il src nelle pagine -->
+  <rect x="3" y="3" width="82" height="82" rx="10" fill="#30363b" stroke="#c9cfd2" stroke-width="3" stroke-dasharray="9 7"/>
+  <text x="44" y="52" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#ffffff">LOGO</text>
+</svg>
