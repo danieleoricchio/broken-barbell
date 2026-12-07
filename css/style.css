@@ -1,14 +1,3 @@
-/* ==========================================================================
-   Broken Barbell — foglio di stile unico
-   Indice:
-   1. Font e variabili      5. Hero                     9. WhatsApp
-   2. Base e tipografia     6. Sezioni e griglie      10. Footer
-   3. Layout e utilità      7. Discipline             11. Responsive
-   4. Header e menu         8. Orari, mappa, contatti
-   ========================================================================== */
-
-/* 1. Font e variabili ------------------------------------------------------ */
-
 @font-face {
   font-family: "Big Shoulders Display";
   src: url("../fonts/big-shoulders-display-latin-wght-normal.woff2") format("woff2");
@@ -26,22 +15,17 @@
 }
 
 :root {
-  /* Colori: gesso, gomma del pavimento, acciaio + i colori dei dischi bumper */
   --chalk: #f1f2f0;
   --paper: #ffffff;
   --rubber: #22262a;
   --rubber-soft: #30363b;
   --steel: #5d666d;
   --line: #d5d9da;
-  /* Colore principale: arancione. Testo scuro sopra l'arancione per avere
-     contrasto sufficiente; --accent-ink è l'arancione scuro per testi su fondo chiaro. */
   --accent: #f46a1f;
   --accent-hover: #ff8a45;
   --accent-ink: #b54a06;
-  /* Colori secondari per distinguere le discipline */
   --plate-blue: #1d4f9e;
   --plate-yellow: #f0b323;
-  /* Rosso solo per errori e stato "chiuso" */
   --danger: #c8102e;
   --danger-dark: #a30d25;
   --open: #23805a;
@@ -54,8 +38,6 @@
   --section: clamp(3.5rem, 8vw, 6.5rem);
   --radius: 4px;
 }
-
-/* 2. Base e tipografia ----------------------------------------------------- */
 
 *,
 *::before,
@@ -103,15 +85,12 @@ a:hover { color: var(--accent-ink); }
 .lead { font-size: clamp(1.15rem, 2vw, 1.35rem); line-height: 1.5; color: var(--rubber-soft); }
 .muted { color: var(--steel); }
 
-/* Segnaposto di testo da completare: cerca "todo" nel progetto per trovarli tutti */
 .todo {
   background: #fff4cf;
   border-bottom: 2px dashed var(--plate-yellow);
   color: var(--rubber);
   padding: 0 0.2em;
 }
-
-/* 3. Layout e utilità ------------------------------------------------------ */
 
 .wrap {
   width: 100%;
@@ -130,7 +109,6 @@ a:hover { color: var(--accent-ink); }
 .section-head { margin-bottom: clamp(1.75rem, 4vw, 3rem); }
 .section-head p { margin-bottom: 0; }
 
-/* Sottotitoli dentro una sezione (es. "Il team", "Come funziona") */
 .subhead { font-size: clamp(1.8rem, 3.4vw, 2.5rem); }
 .grid + .subhead,
 .grid + .steps,
@@ -138,7 +116,6 @@ a:hover { color: var(--accent-ink); }
 .grid + .subhead { margin-top: clamp(2.5rem, 5vw, 4rem); }
 .faq-block { margin-top: clamp(3rem, 6vw, 5rem); }
 
-/* Le sezioni raggiunte dal menu non finiscono sotto l'header fisso */
 main [id] { scroll-margin-top: 4.5rem; }
 main h3[id], #dove-siamo { scroll-margin-top: 6rem; }
 
@@ -173,7 +150,6 @@ main h3[id], #dove-siamo { scroll-margin-top: 6rem; }
   white-space: nowrap;
 }
 
-/* Pulsanti */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -197,8 +173,6 @@ main h3[id], #dove-siamo { scroll-margin-top: 6rem; }
 
 .btn-row { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.75rem; }
 
-/* Foto: finché mancano le immagini reali si usa .photo--placeholder.
-   Per sostituire: <div class="photo"><img src="img/nome.jpg" alt="..."></div> */
 .photo {
   position: relative;
   aspect-ratio: 4 / 3;
@@ -232,8 +206,6 @@ main h3[id], #dove-siamo { scroll-margin-top: 6rem; }
     var(--rubber-soft);
   border-color: #5d666d;
 }
-
-/* 4. Header e menu --------------------------------------------------------- */
 
 .status { display: inline-flex; align-items: center; gap: 0.5rem; }
 .status::before {
@@ -332,8 +304,6 @@ main h3[id], #dove-siamo { scroll-margin-top: 6rem; }
 .site-nav .btn:hover,
 .site-nav .btn[aria-current] { background: var(--accent-hover); border-color: var(--accent-hover); color: var(--rubber); }
 
-/* 5. Hero ------------------------------------------------------------------ */
-
 .hero {
   background: var(--rubber);
   color: #fff;
@@ -344,7 +314,6 @@ main h3[id], #dove-siamo { scroll-margin-top: 6rem; }
 .hero .lead { color: #d3d8da; max-width: 46ch; }
 .hero .btn--ghost:hover { background: #fff; border-color: #fff; color: var(--rubber); }
 
-/* Fascia informazioni sotto l'hero: orari di oggi, indirizzo, telefono */
 .infobar { background: var(--paper); border-bottom: 1px solid var(--line); }
 .infobar .wrap {
   display: grid;
@@ -356,7 +325,6 @@ main h3[id], #dove-siamo { scroll-margin-top: 6rem; }
 .infobar__value { display: block; font-size: 1.15rem; font-weight: 700; text-decoration: none; }
 a.infobar__value { text-decoration: underline; text-decoration-color: var(--line); }
 
-/* Intestazione delle pagine interne */
 .page-head {
   background: var(--rubber);
   color: #fff;
@@ -365,8 +333,6 @@ a.infobar__value { text-decoration: underline; text-decoration-color: var(--line
 }
 .page-head h1 { font-size: clamp(2.6rem, 7vw, 5rem); margin-bottom: 0.25em; }
 .page-head .lead { color: #d3d8da; margin-bottom: 0; }
-
-/* 6. Sezioni e griglie ----------------------------------------------------- */
 
 .gallery { display: grid; gap: 1rem; grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .gallery .photo:first-child { grid-column: span 2; grid-row: span 2; aspect-ratio: auto; min-height: 100%; }
@@ -389,7 +355,6 @@ a.infobar__value { text-decoration: underline; text-decoration-color: var(--line
 }
 .section--dark .checklist li { border-bottom-color: #454c52; }
 
-/* Passi numerati: usati solo dove c'è davvero una sequenza */
 .steps { list-style: none; margin: 0; padding: 0; counter-reset: step; display: grid; gap: 1.5rem; grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .steps li { counter-increment: step; border-top: 4px solid var(--rubber); padding-top: 1rem; }
 .steps li::before {
@@ -402,12 +367,10 @@ a.infobar__value { text-decoration: underline; text-decoration-color: var(--line
 .steps h4 { margin-bottom: 0.35em; }
 .steps p { margin: 0; font-size: 1rem; }
 
-/* Persone */
 .person .photo { margin-bottom: 1rem; }
 .person h3 { margin-bottom: 0.15em; }
 .person__role { color: var(--steel); font-weight: 600; margin-bottom: 0.6em; }
 
-/* Domande frequenti */
 .faq details { border-top: 1px solid var(--line); }
 .faq details:last-child { border-bottom: 1px solid var(--line); }
 .faq summary {
@@ -429,9 +392,6 @@ a.infobar__value { text-decoration: underline; text-decoration-color: var(--line
 .faq details[open] summary::after { content: "–"; }
 .faq details p { padding-bottom: 1.1rem; margin: 0; }
 
-/* 7. Discipline ------------------------------------------------------------ */
-/* Ogni disciplina prende il colore di un disco bumper: rosso, blu, giallo */
-
 .discipline { --plate: var(--accent); display: flex; flex-direction: column; }
 .discipline--cross { --plate: var(--plate-blue); }
 .discipline--power { --plate: var(--accent); }
@@ -450,7 +410,6 @@ a.infobar__value { text-decoration: underline; text-decoration-color: var(--line
 .discipline__body p { font-size: 1rem; }
 .discipline__body a { font-weight: 700; }
 
-/* Riga abbonamenti sotto le discipline */
 .pricing {
   display: flex;
   flex-wrap: wrap;
@@ -463,8 +422,6 @@ a.infobar__value { text-decoration: underline; text-decoration-color: var(--line
 }
 .pricing h3 { margin-bottom: 0.3em; }
 .pricing p { margin: 0; }
-
-/* 8. Orari, mappa, contatti ------------------------------------------------ */
 
 .hours { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
 .hours th, .hours td { padding: 0.65rem 0; border-bottom: 1px solid var(--line); text-align: left; font-weight: 400; }
@@ -493,7 +450,6 @@ a.infobar__value { text-decoration: underline; text-decoration-color: var(--line
 }
 .social svg { width: 1.25rem; height: 1.25rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
 
-/* Mappa: si carica solo al clic, così Google non imposta cookie senza consenso */
 .map {
   position: relative;
   aspect-ratio: 4 / 3;
@@ -524,8 +480,6 @@ a.infobar__value { text-decoration: underline; text-decoration-color: var(--line
 .map__note { font-size: 0.85rem; color: var(--steel); max-width: 40ch; }
 .map iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 
-/* 9. WhatsApp e schede contatto ------------------------------------------- */
-
 .contact-card {
   background: var(--paper);
   border-top: 10px solid var(--accent);
@@ -539,7 +493,6 @@ a.infobar__value { text-decoration: underline; text-decoration-color: var(--line
 
 .btn .icon-wa { width: 1.35rem; height: 1.35rem; margin-right: 0.55rem; flex: none; }
 
-/* Pulsante WhatsApp sempre visibile in basso a destra */
 .wa-float {
   position: fixed;
   right: clamp(1rem, 2.5vw, 2rem);
@@ -556,8 +509,6 @@ a.infobar__value { text-decoration: underline; text-decoration-color: var(--line
 }
 .wa-float:hover { background: #17924a; color: #fff; }
 .wa-float .icon-wa { width: 2rem; height: 2rem; }
-
-/* 10. Footer --------------------------------------------------------------- */
 
 .site-footer { background: #171a1d; color: #c9cfd2; font-size: 0.98rem; }
 .site-footer a { text-decoration: none; }
@@ -593,8 +544,6 @@ a.infobar__value { text-decoration: underline; text-decoration-color: var(--line
 }
 .site-footer__legal p { margin: 0; max-width: none; }
 @media (max-width: 720px) { .site-footer__legal { padding-bottom: 5.5rem; } }
-
-/* 11. Responsive ----------------------------------------------------------- */
 
 @media (max-width: 960px) {
   .nav-toggle { display: inline-flex; }
