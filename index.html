@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Broken Barbell | Cross training, powerlifting e sala pesi a Merone (CO)</title>
-  <meta name="description" content="Broken Barbell è la palestra di Merone, in provincia di Como, per cross training, powerlifting e sala pesi. Orari, contatti e come raggiungerci.">
+  <meta name="description" content="Broken Barbell è la palestra di Merone, in provincia di Como, per cross training, powerlifting e sala pesi. Spazi per personal trainer, orari, contatti e come raggiungerci.">
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/big-shoulders-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
@@ -12,10 +12,10 @@
 <body data-jsonld>
   <a class="skip-link" href="#contenuto">Vai al contenuto</a>
 
-  <!-- ===== HEADER (uguale in tutte le pagine) ===== -->
+  <!-- ===== HEADER ===== -->
   <header class="site-header">
     <div class="wrap">
-      <a class="brand" href="index.html" aria-label="Broken Barbell, torna alla home">
+      <a class="brand" href="#home" aria-label="Broken Barbell, torna all'inizio">
         <!-- LOGO: sostituisci img/logo-placeholder.svg con il logo definitivo -->
         <img src="img/logo-placeholder.svg" alt="" width="44" height="44">
         <span class="brand__name">Broken Barbell</span>
@@ -27,27 +27,27 @@
 
       <nav class="site-nav" id="site-nav" aria-label="Menu principale">
         <ul>
-          <li><a href="index.html">Home</a></li>
-          <li><a href="chi-siamo.html">Chi siamo</a></li>
-          <li><a href="servizi.html">Servizi</a></li>
-          <li><a href="professionisti.html">Per i professionisti</a></li>
-          <li><a class="btn" href="contatti.html">Contatti</a></li>
+          <li><a href="#servizi">Servizi</a></li>
+          <li><a href="#chi-siamo">Chi siamo</a></li>
+          <li><a href="#spazi">Gli spazi</a></li>
+          <li><a href="#professionisti">Per i professionisti</a></li>
+          <li><a class="btn" href="#contatti">Contatti</a></li>
         </ul>
       </nav>
     </div>
   </header>
 
   <main id="contenuto">
-    <!-- ===== HERO ===== -->
-    <section class="hero">
+    <!-- ===== HOME ===== -->
+    <section class="hero" id="home">
       <div class="wrap">
         <div class="hero__top">
           <div>
             <h1>Broken Barbell</h1>
             <p class="lead">Cross training, powerlifting e sala pesi a Merone. Classi guidate o allenamento libero, con un trainer quando serve.</p>
             <div class="btn-row">
-              <a class="btn" href="contatti.html">Vieni a trovarci</a>
-              <a class="btn btn--ghost" href="servizi.html">Guarda i servizi</a>
+              <a class="btn" href="#contatti">Vieni a trovarci</a>
+              <a class="btn btn--ghost" href="#servizi">Guarda i servizi</a>
             </div>
           </div>
           <!-- Foto: la foto più bella della palestra (4:3) --><div class="photo photo--placeholder" role="img" aria-label="Segnaposto foto">Placeholder</div>
@@ -55,7 +55,6 @@
       </div>
     </section>
 
-    <!-- ===== ORARI E CONTATTI IN EVIDENZA ===== -->
     <section class="infobar" aria-label="Orari e contatti">
       <div class="wrap">
         <div class="infobar__item">
@@ -73,61 +72,100 @@
       </div>
     </section>
 
-    <!-- ===== DISCIPLINE ===== -->
-    <section class="section">
+    <!-- ===== SERVIZI ===== -->
+    <section class="section" id="servizi">
       <div class="wrap">
         <div class="section-head">
-          <h2>Tre modi di allenarsi</h2>
+          <h2>Servizi</h2>
           <p class="lead">Scegli la disciplina che fa per te.</p>
         </div>
 
-        <div class="grid grid--3">
+        <div class="grid grid--4">
           <article class="discipline discipline--cross">
             <!-- Foto: classe di cross training (4:3) --><div class="photo photo--placeholder" role="img" aria-label="Segnaposto foto">Placeholder</div>
             <div class="discipline__body">
               <h3>Cross training</h3>
               <p><span class="todo">Descrizione cross training</span></p>
-              <a href="servizi.html#cross-training">Come funzionano le classi</a>
             </div>
           </article>
-
           <article class="discipline discipline--power">
             <!-- Foto: squat o stacco in pedana (4:3) --><div class="photo photo--placeholder" role="img" aria-label="Segnaposto foto">Placeholder</div>
             <div class="discipline__body">
               <h3>Powerlifting</h3>
               <p><span class="todo">Descrizione powerlifting</span></p>
-              <a href="servizi.html#powerlifting">Allenarsi nella zona powerlifting</a>
             </div>
           </article>
-
           <article class="discipline discipline--pesi">
             <!-- Foto: panoramica della sala pesi (4:3) --><div class="photo photo--placeholder" role="img" aria-label="Segnaposto foto">Placeholder</div>
             <div class="discipline__body">
               <h3>Sala pesi</h3>
               <p><span class="todo">Descrizione sala pesi</span></p>
-              <a href="servizi.html#sala-pesi">Cosa trovi in sala</a>
             </div>
+          </article>
+          <article class="discipline discipline--pt">
+            <!-- Foto: seduta di personal training (4:3) --><div class="photo photo--placeholder" role="img" aria-label="Segnaposto foto">Placeholder</div>
+            <div class="discipline__body">
+              <h3>Personal training</h3>
+              <p><span class="todo">Descrizione personal training</span></p>
+            </div>
+          </article>
+        </div>
+
+        <div class="pricing">
+          <div>
+            <h3>Abbonamenti e prezzi</h3>
+            <p><span class="todo">Abbonamenti e prezzi</span></p>
+          </div>
+          <a class="btn btn--ghost" data-whatsapp="info" href="https://wa.me/393792203488" target="_blank" rel="noopener">Chiedi informazioni</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CHI SIAMO ===== -->
+    <section class="section section--paper" id="chi-siamo">
+      <div class="wrap">
+        <div class="grid grid--2 grid--center">
+          <div>
+            <h2>Chi siamo</h2>
+            <p><span class="todo">Descrizione palestra</span></p>
+            <p><span class="todo">Storia palestra</span></p>
+          </div>
+          <!-- Foto: esterno o ingresso della palestra (4:3) --><div class="photo photo--placeholder" role="img" aria-label="Segnaposto foto">Placeholder</div>
+        </div>
+
+        <h3 class="subhead">Il team</h3>
+        <!-- Duplica un <article class="person"> per ogni trainer -->
+        <div class="grid grid--4 grid--team">
+          <article class="person">
+            <!-- Foto: ritratto di Dimitri Zappa --><div class="photo photo--placeholder photo--square" role="img" aria-label="Segnaposto foto">Placeholder</div>
+            <h3>Dimitri Zappa</h3>
+            <p class="person__role">Socio</p>
+            <p><span class="todo">Descrizione</span></p>
+          </article>
+          <article class="person">
+            <!-- Foto: ritratto di Nicolò Gerosa --><div class="photo photo--placeholder photo--square" role="img" aria-label="Segnaposto foto">Placeholder</div>
+            <h3>Nicolò Gerosa</h3>
+            <p class="person__role">Socio</p>
+            <p><span class="todo">Descrizione</span></p>
+          </article>
+          <article class="person">
+            <!-- Foto: ritratto del trainer --><div class="photo photo--placeholder photo--square" role="img" aria-label="Segnaposto foto">Placeholder</div>
+            <h3><span class="todo">Nome Cognome</span></h3>
+            <p class="person__role">Personal trainer</p>
+            <p><span class="todo">Descrizione</span></p>
+          </article>
+          <article class="person">
+            <!-- Foto: ritratto del trainer --><div class="photo photo--placeholder photo--square" role="img" aria-label="Segnaposto foto">Placeholder</div>
+            <h3><span class="todo">Nome Cognome</span></h3>
+            <p class="person__role">Personal trainer</p>
+            <p><span class="todo">Descrizione</span></p>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- ===== LA PALESTRA ===== -->
-    <section class="section section--paper">
-      <div class="wrap grid grid--2 grid--center">
-        <div>
-          <h2>Una palestra per ogni livello</h2>
-          <p><span class="todo">Descrizione palestra</span></p>
-          <div class="btn-row">
-            <a class="btn btn--ghost" href="chi-siamo.html">Conosci chi siamo</a>
-          </div>
-        </div>
-        <!-- Foto: esterno o ingresso della palestra (4:3) --><div class="photo photo--placeholder" role="img" aria-label="Segnaposto foto">Placeholder</div>
-      </div>
-    </section>
-
-    <!-- ===== FOTO ===== -->
-    <section class="section">
+    <!-- ===== GLI SPAZI ===== -->
+    <section class="section" id="spazi">
       <div class="wrap">
         <div class="section-head">
           <h2>Gli spazi</h2>
@@ -157,21 +195,101 @@
       </div>
     </section>
 
-    <section class="section section--dark">
+    <!-- ===== PER I PROFESSIONISTI ===== -->
+    <section class="section section--dark" id="professionisti">
       <div class="wrap grid grid--2 grid--center">
         <div>
           <h2>Sei un personal trainer? Allena i tuoi clienti da noi</h2>
-          <p class="lead"><span class="todo">Descrizione del servizio</span></p>
+          <p class="lead">Sei un personal trainer o un professionista del movimento e ti serve uno spazio attrezzato? Broken Barbell mette a disposizione sala e attrezzatura per le tue lezioni.</p>
           <div class="btn-row">
-            <a class="btn" href="professionisti.html">Scopri come funziona</a>
+            <a class="btn" href="#richiesta">Richiedi il servizio</a>
           </div>
         </div>
         <!-- Foto: un trainer al lavoro con un cliente (16:9) --><div class="photo photo--placeholder photo--wide" role="img" aria-label="Segnaposto foto">Placeholder</div>
       </div>
     </section>
 
+    <section class="section section--paper" aria-label="Come funziona il servizio per i professionisti">
+      <div class="wrap">
+        <div class="grid grid--2">
+          <div>
+            <h3 class="subhead">Come funziona</h3>
+            <p><span class="todo">Descrizione del servizio</span></p>
+          </div>
+          <div>
+            <h3 class="subhead">Cosa mettiamo a disposizione</h3>
+            <p><span class="todo">Descrizione</span></p>
+          </div>
+        </div>
+
+        <h3 class="subhead">Dalla richiesta alla prima lezione</h3>
+        <ol class="steps">
+          <li>
+            <h4>Invia la richiesta</h4>
+            <p><span class="todo">Descrizione</span></p>
+          </li>
+          <li>
+            <h4>Ti rispondiamo</h4>
+            <p><span class="todo">Descrizione</span></p>
+          </li>
+          <li>
+            <h4>Definiamo l'accordo</h4>
+            <p><span class="todo">Descrizione</span></p>
+          </li>
+          <li>
+            <h4>Inizi a lavorare</h4>
+            <p><span class="todo">Descrizione</span></p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" id="richiesta">
+      <div class="wrap">
+        <div class="grid grid--split grid--center">
+          <div>
+            <h3 class="subhead">Richiedi il servizio</h3>
+            <p class="lead">Scrivici su WhatsApp: il messaggio è già pronto, completalo con le tue informazioni.</p>
+            <p>Preferisci parlarne a voce? Chiama il <a data-site="phone" href="tel:+393792203488">379 220 3488</a> o scrivi a <a data-site="email" href="mailto:info@brokenbarbell.com">info@brokenbarbell.com</a>.</p>
+          </div>
+
+          <div class="contact-card">
+            <h4>Cosa scriverci</h4>
+            <ul class="checklist">
+              <li>Nome e qualifica</li>
+              <li>Spazi che ti interessano</li>
+              <li>Ore a settimana e fasce orarie preferite</li>
+            </ul>
+            <a class="btn" data-whatsapp="professionisti" href="https://wa.me/393792203488" target="_blank" rel="noopener"><svg class="icon-wa" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 7.6c-.6 0-1.1.6-1.1 1.5 0 2.6 3.3 6.3 6.5 6.8.9.1 1.7-.4 1.8-1.1l-1.8-1-1 .9c-1.2-.5-2.2-1.5-2.7-2.7l.9-1z" fill="currentColor"/></svg> Scrivici su WhatsApp</a>
+          </div>
+        </div>
+
+        <div class="grid grid--split faq-block">
+          <h3 class="subhead">Domande frequenti</h3>
+          <div class="faq">
+            <details>
+              <summary>Quanto costa?</summary>
+              <p><span class="todo">Risposta</span></p>
+            </details>
+            <details>
+              <summary>I miei clienti devono essere iscritti alla palestra?</summary>
+              <p><span class="todo">Risposta</span></p>
+            </details>
+            <details>
+              <summary>Serve una mia assicurazione professionale?</summary>
+              <p><span class="todo">Risposta</span></p>
+            </details>
+            <details>
+              <summary>Posso usare gli spazi in qualsiasi orario?</summary>
+              <p><span class="todo">Risposta</span></p>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- ===== SHOP: MAGLIA ===== -->
-    <section class="section" id="shop">
+    <section class="section section--paper" id="shop">
       <div class="wrap grid grid--2 grid--center">
         <!-- Foto: la maglia Broken Barbell (4:3) --><div class="photo photo--placeholder" role="img" aria-label="Segnaposto foto">Placeholder</div>
         <div>
@@ -184,27 +302,35 @@
       </div>
     </section>
 
-    <!-- ===== ORARI, CONTATTI, MAPPA ===== -->
-    <section class="section section--paper">
+    <!-- ===== CONTATTI ===== -->
+    <section class="section" id="contatti">
       <div class="wrap">
         <div class="section-head">
-          <h2>Orari e dove trovarci</h2>
+          <h2>Contatti</h2>
+          <p class="lead">Scrivici su WhatsApp per informazioni su corsi, abbonamenti o per fissare una visita.</p>
+          <div class="btn-row">
+            <a class="btn" data-whatsapp="info" href="https://wa.me/393792203488" target="_blank" rel="noopener"><svg class="icon-wa" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 7.6c-.6 0-1.1.6-1.1 1.5 0 2.6 3.3 6.3 6.5 6.8.9.1 1.7-.4 1.8-1.1l-1.8-1-1 .9c-1.2-.5-2.2-1.5-2.7-2.7l.9-1z" fill="currentColor"/></svg> Apri la chat WhatsApp</a>
+          </div>
         </div>
+
         <div class="grid grid--split">
           <div class="stack">
-            <h3 id="orari">Orari</h3>
-          <p class="status" data-open-status></p>
-          <!-- Gli orari arrivano da js/site-data.js -->
-          <table class="hours" data-hours>
-            <tbody><tr><td>Gli orari si caricano con JavaScript attivo.</td></tr></tbody>
-          </table>
             <ul class="contact-list">
-            <li><span>Indirizzo</span><a data-site="address-link" href="#dove-siamo"><span data-site="address">Via Brianza 3, 22046 Merone (CO)</span></a></li>
-            <li><span>Telefono</span><a data-site="phone" href="tel:+393792203488">379 220 3488</a></li>
-            <li><span>Email</span><a data-site="email" href="mailto:info@brokenbarbell.com">info@brokenbarbell.com</a></li>
-          </ul>
-          <ul class="social" data-social aria-label="Social"></ul>
+              <li><span>Indirizzo</span><a data-site="address-link" href="#dove-siamo"><span data-site="address">Via Brianza 3, 22046 Merone (CO)</span></a></li>
+              <li><span>WhatsApp</span><a data-whatsapp="info" href="https://wa.me/393792203488" target="_blank" rel="noopener">Scrivici in chat</a></li>
+              <li><span>Telefono</span><a data-site="phone" href="tel:+393792203488">379 220 3488</a></li>
+              <li><span>Email</span><a data-site="email" href="mailto:info@brokenbarbell.com">info@brokenbarbell.com</a></li>
+            </ul>
+            <ul class="social" data-social aria-label="Social"></ul>
+
+            <h3 id="orari">Orari</h3>
+            <p class="status" data-open-status></p>
+            <!-- Gli orari arrivano da js/site-data.js -->
+            <table class="hours" data-hours>
+              <tbody><tr><td>Gli orari si caricano con JavaScript attivo.</td></tr></tbody>
+            </table>
           </div>
+
           <div class="map" id="dove-siamo">
             <div class="map__cover">
               <svg class="map__pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
@@ -219,11 +345,11 @@
     </section>
   </main>
 
-  <!-- ===== FOOTER (uguale in tutte le pagine) ===== -->
+  <!-- ===== FOOTER ===== -->
   <footer class="site-footer">
     <div class="wrap site-footer__main">
       <div>
-        <a class="brand" href="index.html" aria-label="Broken Barbell, torna alla home">
+        <a class="brand" href="#home" aria-label="Broken Barbell, torna all'inizio">
           <img src="img/logo-placeholder.svg" alt="" width="44" height="44">
           <span class="brand__name">Broken Barbell</span>
         </a>
@@ -234,7 +360,7 @@
       <div>
         <h2>Orari</h2>
         <table class="hours" data-hours>
-          <tbody><tr><td><a href="contatti.html#orari">Vedi gli orari</a></td></tr></tbody>
+          <tbody><tr><td><a href="#orari">Vedi gli orari</a></td></tr></tbody>
         </table>
       </div>
 
@@ -242,7 +368,8 @@
         <h2>Contatti</h2>
         <address>
           <ul>
-            <li><a data-site="address-link" href="contatti.html#dove-siamo"><span data-site="address">Via Brianza 3, 22046 Merone (CO)</span></a></li>
+            <li><a data-site="address-link" href="#dove-siamo"><span data-site="address">Via Brianza 3, 22046 Merone (CO)</span></a></li>
+            <li><a data-whatsapp="info" href="https://wa.me/393792203488" target="_blank" rel="noopener">WhatsApp</a></li>
             <li><a data-site="phone" href="tel:+393792203488">379 220 3488</a></li>
             <li><a data-site="email" href="mailto:info@brokenbarbell.com">info@brokenbarbell.com</a></li>
           </ul>
@@ -250,13 +377,13 @@
       </div>
 
       <div>
-        <h2>Pagine</h2>
+        <h2>Sezioni</h2>
         <ul>
-            <li><a href="index.html">Home</a></li>
-            <li><a href="chi-siamo.html">Chi siamo</a></li>
-            <li><a href="servizi.html">Servizi</a></li>
-            <li><a href="professionisti.html">Per i professionisti</a></li>
-            <li><a href="contatti.html">Contatti</a></li>
+            <li><a href="#servizi">Servizi</a></li>
+            <li><a href="#chi-siamo">Chi siamo</a></li>
+            <li><a href="#spazi">Gli spazi</a></li>
+            <li><a href="#professionisti">Per i professionisti</a></li>
+            <li><a href="#contatti">Contatti</a></li>
         </ul>
       </div>
     </div>
@@ -266,6 +393,9 @@
       <p><a href="privacy.html">Informativa privacy</a></p>
     </div>
   </footer>
+
+  <!-- Pulsante WhatsApp sempre visibile -->
+  <a class="wa-float" data-whatsapp="info" href="https://wa.me/393792203488" target="_blank" rel="noopener" aria-label="Scrivici su WhatsApp" title="Scrivici su WhatsApp"><svg class="icon-wa" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 7.6c-.6 0-1.1.6-1.1 1.5 0 2.6 3.3 6.3 6.5 6.8.9.1 1.7-.4 1.8-1.1l-1.8-1-1 .9c-1.2-.5-2.2-1.5-2.7-2.7l.9-1z" fill="currentColor"/></svg></a>
 
   <script src="js/vendor/jquery.min.js"></script>
   <script src="js/site-data.js"></script>

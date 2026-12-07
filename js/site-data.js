@@ -24,7 +24,7 @@ window.SITE = {
   social: {
     instagram: "https://www.instagram.com/broken.barbell/", // TODO: confermare
     facebook: "https://www.facebook.com/bb.broken.barbell/",
-    whatsapp: "" // es. "https://wa.me/393792203488"
+    whatsapp: "" // lascia vuoto: WhatsApp ha già il suo pulsante
   },
 
   // TODO: confermare gli orari con i soci (le fonti online non concordano).
@@ -43,11 +43,15 @@ window.SITE = {
   // Testo cercato su Google Maps (mappa e link "Indicazioni")
   mapQuery: "Broken Barbell, Via Brianza 3, 22046 Merone CO",
 
-  // Indirizzo a cui i form inviano i dati.
-  // GitHub Pages: crea un form su https://formspree.io e incolla qui il suo
-  // indirizzo (es. "https://formspree.io/f/abcdwxyz"). Vedi README.
-  // Cloudflare Pages o Vercel: usa "/api/contact" (funzione già nel progetto).
-  formEndpoint: "https://formspree.io/f/TUO_CODICE",
+  // WhatsApp: numero in formato internazionale senza "+" né spazi.
+  // I pulsanti aprono la chat con il messaggio già scritto qui sotto.
+  whatsapp: {
+    number: "393792203488", // TODO: confermare che sia il numero WhatsApp della palestra
+    messages: {
+      info: "Ciao Broken Barbell, vorrei qualche informazione sulla palestra.",
+      professionisti: "Ciao Broken Barbell, sono un personal trainer e vorrei informazioni sull'uso degli spazi della palestra per le mie lezioni.\n\nNome e qualifica: \nSpazi che mi interessano: \nOre a settimana e fasce orarie: "
+    }
+  },
 
   url: "https://www.brokenbarbell.com"
 };

@@ -1,7 +1,7 @@
 /* ==========================================================================
    Broken Barbell — comportamento del sito (jQuery)
    1. Menu            4. Mappa al clic
-   2. Dati palestra   5. Form
+   2. Dati palestra   5. WhatsApp
    3. Orari e stato   6. Dati strutturati
    ========================================================================== */
 
@@ -28,14 +28,50 @@ $(function () {
     }
   });
 
-  // Evidenzia la voce di menu della pagina corrente
-  var page = location.pathname.split("/").pop().replace(/\.html$/, "") || "index";
-  $nav.find("a").each(function () {
-    var target = ($(this).attr("href") || "").replace(/\.html$/, "");
-    if (target === page) {
-      $(this).attr("aria-current", "page");
-    }
+  // Su telefono il menu si chiude dopo aver scelto una sezione
+  $nav.on("click", "a", function () {
+    $nav.removeClass("is-open");
+    $toggle.attr("aria-expanded", "false");
   });
+
+  // Evidenzia nel menu la sezione che si sta guardando
+  var $links = $nav.find('a[href^="#"]');
+  var $sections = $links.map(function () {
+    var $target = $($(this).attr("href"));
+    return $target.length ? $target[0] : null;
+  });
+
+  function markCurrentSection() {
+    var line = $(window).scrollTop() + $(".site-header").outerHeight() + 80;
+    var current = null;
+    $sections.each(function () {
+      if ($(this).offset().top <= line) { current = this.id; }
+    });
+    // In fondo alla pagina vale sempre l'ultima sezione (Contatti)
+    if ($(window).scrollTop() + $(window).height() >= $(document).height() - 4) {
+      current = $sections.last().attr("id");
+    }
+    $links.each(function () {
+      if ($(this).attr("href") === "#" + current) {
+        $(this).attr("aria-current", "true");
+      } else {
+        $(this).removeAttr("aria-current");
+      }
+    });
+  }
+
+  if ($sections.length) {
+    var ticking = false;
+    $(window).on("scroll resize", function () {
+      if (ticking) { return; }
+      ticking = true;
+      window.requestAnimationFrame(function () {
+        markCurrentSection();
+        ticking = false;
+      });
+    });
+    markCurrentSection();
+  }
 
   /* 2. Dati palestra ------------------------------------------------------- */
   // Ogni elemento con data-site="..." viene riempito da js/site-data.js
@@ -58,7 +94,6 @@ $(function () {
   var ICONS = {
     instagram: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="0.6"/></svg>',
     facebook: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 8H17V4.5h-2.5A3.5 3.5 0 0 0 11 8v2.5H8.5V14H11v6.5h3.5V14H17l.5-3.5h-3V8.5c0-.3.2-.5.5-.5z"/></svg>',
-    whatsapp: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4.1A8 8 0 1 1 8.3 18.8L4 20z"/></svg>'
   };
   var SOCIAL_LABELS = { instagram: "Instagram", facebook: "Facebook", whatsapp: "WhatsApp" };
 
@@ -170,123 +205,14 @@ $(function () {
     );
   });
 
-  /* 5. Form ---------------------------------------------------------------- */
+  /* 5. WhatsApp ------------------------------------------------------------ */
+  // Ogni link con data-whatsapp="chiave" apre la chat con il messaggio
+  // corrispondente in SITE.whatsapp.messages.
 
-  var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-  function clearErrors($form) {
-    $form.find(".has-error").removeClass("has-error");
-    $form.find(".field__error").remove();
-    $form.find("[aria-invalid]").removeAttr("aria-invalid aria-describedby");
-    $form.find(".form-message").remove();
-  }
-
-  function showError($input, message) {
-    var $field = $input.closest(".field");
-    if ($field.hasClass("has-error")) { return; }
-    var id = ($input.attr("id") || $input.attr("name")) + "-error";
-    $field.addClass("has-error")
-      .append($("<span>", { "class": "field__error", id: id }).text(message));
-    $input.attr({ "aria-invalid": "true", "aria-describedby": id });
-  }
-
-  function validate($form) {
-    clearErrors($form);
-
-    $form.find("[required]").each(function () {
-      var $input = $(this);
-      if ($input.is(":checkbox")) {
-        if (!$input.prop("checked")) { showError($input, "Serve il tuo consenso per poterti rispondere."); }
-      } else if (!String($input.val() || "").trim()) {
-        showError($input, "Questo campo è obbligatorio.");
-      }
-    });
-
-    $form.find('input[type="email"]').each(function () {
-      var value = String($(this).val() || "").trim();
-      if (value && !EMAIL_RE.test(value)) {
-        showError($(this), "Controlla l'indirizzo email: sembra incompleto.");
-      }
-    });
-
-    var $firstInvalid = $form.find("[aria-invalid]").first();
-    if ($firstInvalid.length) {
-      $firstInvalid.trigger("focus");
-      return false;
-    }
-    return true;
-  }
-
-  // Trasforma i campi in un oggetto; le caselle multiple diventano un elenco
-  function collect($form) {
-    var data = {};
-    $.each($form.serializeArray(), function (_, item) {
-      if (data[item.name] === undefined) {
-        data[item.name] = item.value;
-      } else {
-        data[item.name] = [].concat(data[item.name], item.value);
-      }
-    });
-    delete data.website; // campo trappola anti-spam, controllato prima dell'invio
-    data.form = $form.data("form");
-    data.page = location.pathname;
-    data._subject = SUBJECTS[data.form] || SUBJECTS.contatti; // oggetto dell'email (Formspree)
-    return data;
-  }
-
-  var SUBJECTS = {
-    professionisti: "Richiesta spazi da un professionista",
-    contatti: "Nuovo messaggio dal sito"
-  };
-
-  function showSuccess($form) {
-    var $ok = message("ok", $form.data("success") || "Messaggio inviato.", "Ti rispondiamo appena possibile all'indirizzo che ci hai lasciato.");
-    $form.replaceWith($ok);
-    $ok.trigger("focus");
-  }
-
-  function message(type, title, detail) {
-    return $("<div>", { "class": "form-message form-message--" + type + " field--full", role: type === "ok" ? "status" : "alert", tabindex: "-1" })
-      .append($("<p>").text(title))
-      .append(detail ? $("<p>").html(detail) : "");
-  }
-
-  $("form[data-form]").attr("novalidate", "novalidate").on("submit", function (e) {
-    e.preventDefault();
-    var $form = $(this);
-    var $button = $form.find('button[type="submit"]');
-    var label = $button.text();
-
-    if (!validate($form)) { return; }
-
-    // Se il campo trappola è compilato è un bot: fingiamo l'invio senza spedire nulla
-    if (String($form.find('[name="website"]').val() || "").trim()) {
-      showSuccess($form);
-      return;
-    }
-
-    $button.prop("disabled", true).text("Invio in corso…");
-
-    $.ajax({
-      url: SITE.formEndpoint,
-      method: "POST",
-      contentType: "application/json",
-      dataType: "json", // chiede la risposta in JSON (necessario per Formspree)
-      data: JSON.stringify(collect($form)),
-      timeout: 15000
-    }).done(function () {
-      showSuccess($form);
-    }).fail(function () {
-      var $err = message(
-        "error",
-        "Invio non riuscito: il messaggio non è partito.",
-        'Riprova tra poco, oppure scrivici a <a href="mailto:' + SITE.email + '">' + SITE.email +
-        '</a> o chiama il <a href="tel:' + SITE.phone.href + '">' + SITE.phone.display + "</a>."
-      );
-      $form.append($err);
-      $button.prop("disabled", false).text(label);
-      $err.trigger("focus");
-    });
+  $("[data-whatsapp]").each(function () {
+    var text = SITE.whatsapp.messages[$(this).data("whatsapp")] || "";
+    var url = "https://wa.me/" + SITE.whatsapp.number + (text ? "?text=" + encodeURIComponent(text) : "");
+    $(this).attr({ href: url, target: "_blank", rel: "noopener" });
   });
 
   /* 6. Dati strutturati (schema.org) --------------------------------------- */

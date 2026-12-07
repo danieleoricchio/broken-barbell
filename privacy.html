@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Informativa privacy | Broken Barbell</title>
-  <meta name="description" content="Informativa sul trattamento dei dati personali raccolti dal sito di Broken Barbell.">
+  <meta name="description" content="Informativa sul trattamento dei dati personali del sito di Broken Barbell.">
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/big-shoulders-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
@@ -12,10 +12,10 @@
 <body>
   <a class="skip-link" href="#contenuto">Vai al contenuto</a>
 
-  <!-- ===== HEADER (uguale in tutte le pagine) ===== -->
+  <!-- ===== HEADER ===== -->
   <header class="site-header">
     <div class="wrap">
-      <a class="brand" href="index.html" aria-label="Broken Barbell, torna alla home">
+      <a class="brand" href="index.html" aria-label="Broken Barbell, torna all'inizio">
         <!-- LOGO: sostituisci img/logo-placeholder.svg con il logo definitivo -->
         <img src="img/logo-placeholder.svg" alt="" width="44" height="44">
         <span class="brand__name">Broken Barbell</span>
@@ -27,11 +27,11 @@
 
       <nav class="site-nav" id="site-nav" aria-label="Menu principale">
         <ul>
-          <li><a href="index.html">Home</a></li>
-          <li><a href="chi-siamo.html">Chi siamo</a></li>
-          <li><a href="servizi.html">Servizi</a></li>
-          <li><a href="professionisti.html">Per i professionisti</a></li>
-          <li><a class="btn" href="contatti.html">Contatti</a></li>
+          <li><a href="index.html#servizi">Servizi</a></li>
+          <li><a href="index.html#chi-siamo">Chi siamo</a></li>
+          <li><a href="index.html#spazi">Gli spazi</a></li>
+          <li><a href="index.html#professionisti">Per i professionisti</a></li>
+          <li><a class="btn" href="index.html#contatti">Contatti</a></li>
         </ul>
       </nav>
     </div>
@@ -41,7 +41,7 @@
     <section class="page-head">
       <div class="wrap">
         <h1>Informativa privacy</h1>
-        <p class="lead">Come trattiamo i dati che ci lasci tramite i moduli del sito.</p>
+        <p class="lead">Come trattiamo i dati personali legati a questo sito.</p>
       </div>
     </section>
 
@@ -53,11 +53,11 @@
     </section>
   </main>
 
-  <!-- ===== FOOTER (uguale in tutte le pagine) ===== -->
+  <!-- ===== FOOTER ===== -->
   <footer class="site-footer">
     <div class="wrap site-footer__main">
       <div>
-        <a class="brand" href="index.html" aria-label="Broken Barbell, torna alla home">
+        <a class="brand" href="index.html" aria-label="Broken Barbell, torna all'inizio">
           <img src="img/logo-placeholder.svg" alt="" width="44" height="44">
           <span class="brand__name">Broken Barbell</span>
         </a>
@@ -68,7 +68,7 @@
       <div>
         <h2>Orari</h2>
         <table class="hours" data-hours>
-          <tbody><tr><td><a href="contatti.html#orari">Vedi gli orari</a></td></tr></tbody>
+          <tbody><tr><td><a href="index.html#orari">Vedi gli orari</a></td></tr></tbody>
         </table>
       </div>
 
@@ -76,7 +76,8 @@
         <h2>Contatti</h2>
         <address>
           <ul>
-            <li><a data-site="address-link" href="contatti.html#dove-siamo"><span data-site="address">Via Brianza 3, 22046 Merone (CO)</span></a></li>
+            <li><a data-site="address-link" href="index.html#dove-siamo"><span data-site="address">Via Brianza 3, 22046 Merone (CO)</span></a></li>
+            <li><a data-whatsapp="info" href="https://wa.me/393792203488" target="_blank" rel="noopener">WhatsApp</a></li>
             <li><a data-site="phone" href="tel:+393792203488">379 220 3488</a></li>
             <li><a data-site="email" href="mailto:info@brokenbarbell.com">info@brokenbarbell.com</a></li>
           </ul>
@@ -84,13 +85,13 @@
       </div>
 
       <div>
-        <h2>Pagine</h2>
+        <h2>Sezioni</h2>
         <ul>
-            <li><a href="index.html">Home</a></li>
-            <li><a href="chi-siamo.html">Chi siamo</a></li>
-            <li><a href="servizi.html">Servizi</a></li>
-            <li><a href="professionisti.html">Per i professionisti</a></li>
-            <li><a href="contatti.html">Contatti</a></li>
+            <li><a href="index.html#servizi">Servizi</a></li>
+            <li><a href="index.html#chi-siamo">Chi siamo</a></li>
+            <li><a href="index.html#spazi">Gli spazi</a></li>
+            <li><a href="index.html#professionisti">Per i professionisti</a></li>
+            <li><a href="index.html#contatti">Contatti</a></li>
         </ul>
       </div>
     </div>
@@ -100,6 +101,9 @@
       <p><a href="privacy.html">Informativa privacy</a></p>
     </div>
   </footer>
+
+  <!-- Pulsante WhatsApp sempre visibile -->
+  <a class="wa-float" data-whatsapp="info" href="https://wa.me/393792203488" target="_blank" rel="noopener" aria-label="Scrivici su WhatsApp" title="Scrivici su WhatsApp"><svg class="icon-wa" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 7.6c-.6 0-1.1.6-1.1 1.5 0 2.6 3.3 6.3 6.5 6.8.9.1 1.7-.4 1.8-1.1l-1.8-1-1 .9c-1.2-.5-2.2-1.5-2.7-2.7l.9-1z" fill="currentColor"/></svg></a>
 
   <script src="js/vendor/jquery.min.js"></script>
   <script src="js/site-data.js"></script>
