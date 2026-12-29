@@ -114,7 +114,6 @@ a:hover { color: var(--accent-ink); }
 .grid + .steps,
 .subhead + .steps { margin-top: 0; }
 .grid + .subhead { margin-top: clamp(2.5rem, 5vw, 4rem); }
-.faq-block { margin-top: clamp(3rem, 6vw, 5rem); }
 
 main [id] { scroll-margin-top: 4.5rem; }
 main h3[id], #dove-siamo { scroll-margin-top: 6rem; }
@@ -370,27 +369,6 @@ a.infobar__value { text-decoration: underline; text-decoration-color: var(--line
 .person .photo { margin-bottom: 1rem; }
 .person h3 { margin-bottom: 0.15em; }
 .person__role { color: var(--steel); font-weight: 600; margin-bottom: 0.6em; }
-
-.faq details { border-top: 1px solid var(--line); }
-.faq details:last-child { border-bottom: 1px solid var(--line); }
-.faq summary {
-  cursor: pointer;
-  padding: 1.1rem 2rem 1.1rem 0;
-  font-weight: 700;
-  font-size: 1.1rem;
-  list-style: none;
-  position: relative;
-}
-.faq summary::-webkit-details-marker { display: none; }
-.faq summary::after {
-  content: "+";
-  position: absolute;
-  right: 0.25rem; top: 0.8rem;
-  font: 700 1.6rem/1 var(--font-body);
-  color: var(--accent-ink);
-}
-.faq details[open] summary::after { content: "–"; }
-.faq details p { padding-bottom: 1.1rem; margin: 0; }
 
 .discipline { --plate: var(--accent); display: flex; flex-direction: column; }
 .discipline--cross { --plate: var(--plate-blue); }
